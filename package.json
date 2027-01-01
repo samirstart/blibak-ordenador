@@ -1,0 +1,26 @@
+{
+  "name": "blibak-desktop",
+  "productName": "Blibak",
+  "version": "1.0.1",
+  "description": "App de ordenador de Blibak",
+  "homepage": "https://example.com",
+  "author": { "name": "Blibak", "email": "app@example.com" },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --config electron-builder.config.js --publish never",
+    "dist:win": "electron-builder --config electron-builder.config.js --win --publish never",
+    "dist:mac": "electron-builder --config electron-builder.config.js --mac --publish never",
+    "dist:linux": "electron-builder --config electron-builder.config.js --linux --publish never",
+    "release": "electron-builder --config electron-builder.config.js --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_": "Generado por el panel de Blibak (Admin › App móvil › App de ordenador). Para cambiar algo, cámbialo allí y descarga el proyecto otra vez.",
+  "siteUrl": "https://blibak.com",
+  "startPath": "/user/home.php",
+  "appId": "com.blibak.app.desktop",
+  "appName": "Blibak",
+  "fileName": "Blibak",
+  "brandColor": "#2563EB",
+  "pageColor": "#F1F5F9",
+  "pageColorDark": "#171717",
+  "updateRepo": "samirstart/blibak-ordenador",
+  "lang": "es"
+}
