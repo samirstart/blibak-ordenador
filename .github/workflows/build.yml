@@ -1,0 +1,49 @@
+# Crea los instaladores de Windows, Mac y Linux en GitHub (gratis), sin instalar nada en tu ordenador.
+#  · Pestaña «Actions» › «Crear instaladores» › «Run workflow»: crea los tres y los publica en «Releases».
+#  · O sube una etiqueta de versión (por ejemplo v1.0.5) y se crean solos.
+# Si en el panel de Blibak pusiste este repositorio (usuario/repositorio), la página «Descarga la app»
+# enlaza a estos archivos y la app se actualiza sola con cada versión nueva.
+name: Crear instaladores
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      # Con repositorio en blibak.json se publican en «Releases» (y la app se actualiza sola); si no, solo se crean
+      - name: Crear los instaladores
+        shell: bash
+        run: |
+          if node -e "process.exit(require('./blibak.json').updateRepo ? 0 : 1)"; then P=always; else P=never; fi
+          npx electron-builder --config electron-builder.config.js --publish $P
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Opcional, para firmar (ver README): CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      # También quedan para descargar en la ejecución (pestaña «Actions» › la ejecución › «Artifacts»)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instaladores-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: ignore
